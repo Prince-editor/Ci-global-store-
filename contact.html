@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact | CI Global</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="navbar">
+  <div class="brand">
+    <a href="/index.html"><img src="/assets/images/logo.png" alt="CI Global Logo"></a>
+  </div>
+
+  <!-- Hamburger -->
+  <div id="hamburger" class="hamburger">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+
+  <nav>
+    <a href="/index.html">Home</a>
+    <a href="/pages/products.html">Shop</a>
+    <a href="/pages/cart.html">Cart</a>
+    <a href="/pages/contact.html">Contact</a>
+    <a href="/pages/about.html">About Us</a>
+  </nav>
+</header>
+
+<section class="page-title">
+  <h2>Contact Us</h2>
+  <p>We’d love to hear from you. Send us a message!</p>
+</section>
+
+<section class="contact-container">
+  <div class="contact-info">
+    <h3>Our Contact Info</h3>
+    <p>📞 Phone: +234 708 740 8454</p>
+    <p>💬 WhatsApp: <a href="https://wa.me/2347087408454" target="_blank">Chat with us</a></p>
+    <p>📧 Email: info@ciglobal.com</p>
+    <p>🏢 Address: Enugu, Nigeria</p>
+  </div>
+
+  <div class="contact-form">
+    <h3>Send a Message</h3>
+    <form id="contactForm">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <textarea id="message" placeholder="Your Message" rows="6" required></textarea>
+      <button type="submit" class="btn-primary">Send Message</button>
+    </form>
+    <p id="formMessage"></p>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>© 2025 CI Global. All rights reserved.</p>
+</footer>
+<script src="/js/data.js"></script>
+<script src="/js/app.js"></script>
+<script>
+  const form = document.getElementById("contactForm");
+  const formMessage = document.getElementById("formMessage");
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    // Collect form data
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    if (!name || !email || !message) {
+      formMessage.textContent = "Please fill in all fields.";
+      formMessage.style.color = "red";
+      return;
+    }
+   
+    // Placeholder action: show success message
+    formMessage.textContent = "Thank you for contacting us! We will get back to you soon.";
+    formMessage.style.color = "green";
+
+    // Clear form
+    form.reset();
+  });
+</script>
+
+<a href="https://wa.me/2347087408454" class="whatsapp-float" target="_blank">💬</a>
+
+</body>
+</html>

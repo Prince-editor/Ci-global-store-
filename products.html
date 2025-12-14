@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shop | CI Global</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="navbar">
+  <div class="brand">
+    <a href="/index.html"><img src="/assets/images/logo.png" alt="CI Global Logo"></a>
+  </div>
+
+  <!-- Hamburger -->
+  <div id="hamburger" class="hamburger">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+
+  <nav>
+    <a href="/index.html">Home</a>
+    <a href="/pages/products.html">Shop</a>
+    <a href="/pages/cart.html">Cart</a>
+    <a href="/pages/contact.html">Contact</a>
+    <a href="/pages/about.html">About Us</a>
+  </nav>
+</header>
+
+<section class="page-title">
+  <h2>Shop Products</h2>
+  <p>Carefully selected imported items</p>
+</section>
+
+<!-- FILTER BAR -->
+<section class="filter-bar">
+  <div class="filter-category">
+    <label for="categorySelect">Category:</label>
+    <select id="categorySelect">
+      <option value="">All</option>
+      <option value="electronics">Electronics</option>
+      <option value="fashion">Fashion</option>
+      <option value="accessories">Accessories</option>
+      <option value="home">Home Essentials</option>
+    </select>
+  </div>
+
+  <div class="filter-search">
+    <input type="text" id="searchInput" placeholder="Search products...">
+    <button id="searchBtn">Search</button>
+  </div>
+</section>
+
+<!-- PRODUCTS GRID -->
+<section class="product-grid" id="productGrid">
+  <p id="loadingText">Loading products...</p>
+</section>
+
+<footer class="footer">
+  <p>© 2025 CI Global. All rights reserved.</p>
+</footer>
+
+<script src="/js/data.js"></script>
+<script src="/js/app.js"></script>
+<script>
+// Elements
+const productGrid = document.getElementById("productGrid");
+const categorySelect = document.getElementById("categorySelect");
+const searchInput = document.getElementById("searchInput");
+const searchBtn = document.getElementById("searchBtn");
+
+// Render products function
+function renderProducts(productsToRender) {
+  productGrid.innerHTML = "";
+
+  if (!productsToRender || productsToRender.length === 0) {
+    productGrid.innerHTML = "<p>No products found.</p>";
+    return;
+  }
+
+  productsToRender.forEach(product => {
+    productGrid.innerHTML += `
+      <div class="product-card">
+        <a href="product.html?id=${product.id}">
+          <img src="../${product.image}" alt="${product.name}">
+          <h3>${product.name}</h3>
+        </a>
+        <p class="price">₦${product.price.toLocaleString()}</p>
+        <button class="btn-add-cart" onclick="addToCart(${product.id})">Add to Cart</button>
+      </div>
+    `;
+  });
+}
+
+// Filter and search
+function filterProducts() {
+  let filtered = products;
+
+  const category = categorySelect.value.toLowerCase();
+  const searchQuery = searchInput.value.trim().toLowerCase();
+
+  if (category) {
+    filtered = filtered.filter(p => p.category.toLowerCase() === category);
+  }
+
+  if (searchQuery) {
+    filtered = filtered.filter(p => p.name.toLowerCase().includes(searchQuery));
+  }
+
+  renderProducts(filtered);
+}
+
+// Event listeners
+categorySelect.addEventListener("change", filterProducts);
+searchBtn.addEventListener("click", filterProducts);
+searchInput.addEventListener("keyup", (e) => {
+  if (e.key === "Enter") filterProducts();
+});
+
+// Initial render
+renderProducts(products);
+
+// Add to Cart
+function addToCart(id) {
+  let cart = JSON.parse(localStorage.getItem("ciCart")) || [];
+
+  const existing = cart.find(item => item.id == id);
+  if (existing) {
+    existing.quantity += 1;
+  } else {
+    const product = products.find(p => p.id == id);
+    if (product) {
+      cart.push({ id: product.id, name: product.name, price: product.price, quantity: 1 });
+    }
+  }
+
+  localStorage.setItem("ciCart", JSON.stringify(cart));
+  alert(`${products.find(p => p.id == id).name} added to cart!`);
+}
+</script>
+
+<a href="https://wa.me/2347087408454" class="whatsapp-float" target="_blank">💬</a>
+
+</body>
+</html>
